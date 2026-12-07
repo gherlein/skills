@@ -1,0 +1,47 @@
+projects:
+  automation-skills:
+    url: git@github.com:gherlein/automation-skills.git
+
+  design-skills:
+    url: git@github.com:gherlein/design-skills.git
+
+  go-skills:
+    url: git@github.com:gherlein/go-skills.git
+
+  quality-skills:
+    url: git@github.com:gherlein/quality-skills.git
+
+  repo-skills:
+    url: git@github.com:gherlein/repo-skills.git
+
+  rust-skills:
+    url: git@github.com:gherlein/rust-skills.git
+
+  workflow-skills:
+    url: git@github.com:gherlein/workflow-skills.git
+
+  buttondown-api-skill:
+    path: external-apis/buttondown-api-skill
+    url: git@github.com:gherlein/buttondown-api-skill.git
+
+specs:
+  together:
+    output: table
+    parallel: true
+
+targets:
+  every:
+    all: true
+
+tasks:
+  pull:
+    desc: Fast-forward every skill repo from its remote
+    spec: together
+    target: every
+    cmd: git pull --ff-only
+
+  status:
+    desc: Branch, ahead/behind and uncommitted files for every skill repo
+    spec: together
+    target: every
+    cmd: git status --short --branch

@@ -1,0 +1,4 @@
+# Track only the mani config; every skill folder is its own repo or tool-installed.
+/*
+!/.gitignore
+!/mani.yaml
